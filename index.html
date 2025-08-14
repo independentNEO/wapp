@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swap.ng — Swap it. Sell it. Get what you need.</title>
+  <meta name="description" content="Swap.ng is a Nigerian swap & resale hub. Trade phones, fashion, bags, properties, and jobs. Static Awwwards‑style landing page built with GSAP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================
+       THEME (Nigerian vibes)
+       ===================== */
+    :root{
+      --ng-green:#008751;         /* primary */
+      --ng-green-deep:#00663c;    /* darker */
+      --ng-white:#ffffff;
+      --accent-gold:#f5a623;      /* accent */
+      --ink:#0b1220;              /* dark text */
+      --muted:#5b6875;            /* muted text */
+      --card: #0f172a;            /* dark card */
+      --radius:22px;
+      --shadow:0 18px 40px rgba(0,0,0,.25);
+      --soft:0 10px 24px rgba(0,0,0,.16);
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ng-white);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(0,135,81,.35), transparent),
+        radial-gradient(1200px 600px at 85% 0, rgba(245,166,35,.20), transparent),
+        linear-gradient(180deg, #07160f, var(--ng-green-deep));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+
+    .container{max-width:var(--max); margin-inline:auto; padding:0 1.2rem}
+
+    /* =====================
+       HEADER / NAV
+       ===================== */
+    header{position:sticky; top:0; z-index:40; backdrop-filter: blur(10px); background:rgba(7,22,15,.6); border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 0}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800; letter-spacing:.3px}
+    .logo{inline-size:36px; block-size:36px; border-radius:12px; background:conic-gradient(from 220deg, var(--ng-green), var(--accent-gold), #0bd3a9, var(--ng-green)); box-shadow:var(--soft)}
+    .nav ul{display:flex; gap:1.1rem; list-style:none; margin:0; padding:0}
+    .nav a{text-decoration:none; font-weight:600; opacity:.92}
+    .nav a:hover{opacity:1}
+    .btn{appearance:none; border:0; border-radius:14px; padding:.85rem 1.1rem; font-weight:800; cursor:pointer; text-decoration:none; box-shadow:var(--soft)}
+    .btn.primary{background:var(--ng-white); color:var(--ink)}
+    .btn.ghost{background:transparent; color:var(--ng-white); border:1px solid rgba(255,255,255,.18)}
+
+    /* =====================
+       HERO
+       ===================== */
+    .hero{min-height:88vh; display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center; padding:3.2rem 0}
+    .badge{display:inline-flex; align-items:center; gap:.5rem; background:rgba(0,135,81,.18); border:1px solid rgba(0,135,81,.4); color:#e3fff3; padding:.3rem .6rem; border-radius:999px; font-size:.85rem; font-weight:800}
+    .hero h1{font-size:clamp(2.1rem, 4.6vw, 3.8rem); line-height:1.1; margin:.6rem 0 .8rem}
+    .lead{color:#dcfce7; max-width:60ch}
+    .cta{display:flex; gap:.8rem; margin-top:1.1rem; flex-wrap:wrap}
+    .hero-visual{position:relative}
+    .hero-blob{position:absolute; inset: -8% -12% auto auto; width: 62%; aspect-ratio:1; border-radius:50%; filter: blur(50px); background: radial-gradient(circle at 30% 30%, rgba(245,166,35,.35), rgba(11,211,169,.25), transparent 70%)}
+    .hero-card{position:relative; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); padding:1rem; box-shadow:var(--soft)}
+
+    .stat-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-top:1.1rem}
+    .stat{padding:1rem; border-radius:16px; background:rgba(255,255,255,.06); border:1px dashed rgba(255,255,255,.16); text-align:center}
+    .stat strong{font-size:1.4rem}
+
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .hero-blob{inset:auto}
+      .stat-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 620px){
+      .stat-grid{grid-template-columns:1fr 1fr}
+    }
+
+    /* =====================
+       PANELS (categories)
+       ===================== */
+    section.panel{min-height:100vh; display:grid; place-items:center; position:relative; overflow:hidden; border-top:1px solid rgba(255,255,255,.08)}
+    .panel .inner{display:grid; grid-template-columns:1.1fr 1fr; gap:1.6rem; align-items:center}
+    .panel h2{font-size:clamp(1.8rem, 3.6vw, 3rem); margin:0 0 .4rem}
+    .panel p{color:#eaf7ef; max-width:56ch}
+
+    .float-wrap{position:relative; perspective:1200px}
+    .float-img{inline-size:min(520px, 85vw); border-radius:28px; overflow:hidden; transform:translateY(40px) scale(.96) rotateX(6deg) rotateY(-6deg); box-shadow: var(--shadow); will-change: transform}
+    .float-img img{display:block; inline-size:100%; block-size:auto}
+    .tag{display:inline-block; margin-top:.6rem; font-size:.8rem; color:#e6ffef; padding:.25rem .6rem; border-radius:999px; border:1px solid rgba(255,255,255,.18)}
+
+    .bg-band{position:absolute; inset:0; background: repeating-linear-gradient( 115deg, rgba(0,135,81,.12) 0 16px, transparent 16px 44px ), radial-gradient(1200px 600px at 80% 10%, rgba(245,166,35,.15), transparent 60%), radial-gradient(1000px 500px at 10% 30%, rgba(11,211,169,.16), transparent 60%)}
+
+    /* =====================
+       GET STARTED
+       ===================== */
+    #get-started{padding:3rem 0}
+    .steps{display:grid; grid-template-columns: repeat(3,1fr); gap:1rem}
+    .step{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:1rem}
+    .step h3{margin:.4rem 0}
+    @media (max-width: 860px){ .steps{grid-template-columns:1fr} }
+
+    /* =====================
+       FOOTER
+       ===================== */
+    footer{padding:2rem 0; color:#dce7e1; border-top:1px solid rgba(255,255,255,.12)}
+
+    /* small helpers */
+    .mt-1{margin-top:.6rem} .mt-2{margin-top:1rem} .mt-3{margin-top:1.6rem} .mt-4{margin-top:2.2rem}
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo" aria-hidden="true"></div> <span>Swap.ng</span></div>
+      <nav aria-label="primary">
+        <ul>
+          <li><a href="#phones">Phones</a></li>
+          <li><a href="#fashion">Fashion</a></li>
+          <li><a href="#bags">Bags</a></li>
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#jobs">Jobs</a></li>
+        </ul>
+      </nav>
+      <a class="btn primary" href="#get-started">Get Started</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="container hero">
+      <div>
+        <span class="badge">Nigeria’s swap & resale hub</span>
+        <h1>Swap it. Sell it. <span style="color:var(--accent-gold)">Get what you need.</span></h1>
+        <p class="lead">Trade phones, fashion, bags, properties, and even jobs — all in one place. Smooth Awwwards‑style animations, lightning‑fast, ready for GitHub Pages.</p>
+        <div class="cta">
+          <a class="btn primary" href="#get-started">Get Started</a>
+          <a class="btn ghost" href="#phones">Explore categories</a>
+        </div>
+        <div class="stat-grid mt-3">
+          <div class="stat"><strong>100%</strong><div>Responsive</div></div>
+          <div class="stat"><strong>GSAP</strong><div>Smooth scroll</div></div>
+          <div class="stat"><strong>0 deps</strong><div>No build step</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1603899122634-5242cec3f3d6?q=80&w=1200&auto=format&fit=crop" alt="Phones laid out neatly" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PHONES -->
+    <section id="phones" class="panel">
+      <div class="bg-band" aria-hidden="true"></div>
+      <div class="container inner">
+        <div>
+          <h2>Phones & Gadgets</h2>
+          <p>iPhone for Samsung? Tecno for Infinix? List your device and get instant swap offers or sell outright.</p>
+          <span class="tag">Popular: iPhone • Samsung • Infinix • Tecno</span>
+        </div>
+        <div class="float-wrap">
+          <div class="float-img" data-parallax>
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop" alt="Floating iPhone" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASHION -->
+    <section id="fashion" class="panel">
+      <div class="bg-band" aria-hidden="true"></div>
+      <div class="container inner">
+        <div>
+          <h2>Fashion & Shoes</h2>
+          <p>Streetwear, native attire, sneakers — swap styles or sell extras. Keep your drip fresh without breaking the bank.</p>
+          <span class="tag">Sneakers • Native • Streetwear</span>
+        </div>
+        <div class="float-wrap">
+          <div class="float-img" data-parallax>
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop" alt="Stylish sneakers floating" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGS -->
+    <section id="bags" class="panel">
+      <div class="bg-band" aria-hidden="true"></div>
+      <div class="container inner">
+        <div>
+          <h2>Bags & Accessories</h2>
+          <p>Handbags, backpacks, luxury accessories — upgrade your look by swapping what you no longer use.</p>
+          <span class="tag">Handbags • Backpacks • Accessories</span>
+        </div>
+        <div class="float-wrap">
+          <div class="float-img" data-parallax>
+            <img src="https://images.unsplash.com/photo-1593032465177-4eb09f5a68e4?q=80&w=1600&auto=format&fit=crop" alt="Handbag on green background" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPERTIES -->
+    <section id="properties" class="panel">
+      <div class="bg-band" aria-hidden="true"></div>
+      <div class="container inner">
+        <div>
+          <h2>Properties</h2>
+          <p>List land, rentals, and properties. Negotiate swaps, part‑cash deals, or straight sales with serious buyers.</p>
+          <span class="tag">Land • Rental • Shortlet</span>
+        </div>
+        <div class="float-wrap">
+          <div class="float-img" data-parallax>
+            <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3b2b8f?q=80&w=1600&auto=format&fit=crop" alt="Modern house exterior" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOBS -->
+    <section id="jobs" class="panel">
+      <div class="bg-band" aria-hidden="true"></div>
+      <div class="container inner">
+        <div>
+          <h2>Jobs & Services</h2>
+          <p>Swap skills for value: design for marketing, photography for web dev — or list paid gigs you don’t need anymore.</p>
+          <span class="tag">Design • Dev • Marketing • Photography</span>
+        </div>
+        <div class="float-wrap">
+          <div class="float-img" data-parallax>
+            <img src="https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=1600&auto=format&fit=crop" alt="Laptop and workspace" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET STARTED / CTA -->
+    <section id="get-started" class="container">
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem); margin:.4rem 0">Get Started on Swap.ng</h2>
+      <p class="mt-1" style="color:#e6fff0; max-width:60ch">This is the static landing page. When you’re ready to accept real listings, we’ll connect a backend. For now, add your first sample items and share the page.</p>
+      <div class="steps mt-3">
+        <div class="step">
+          <h3>1. Clone this file</h3>
+          <p class="mt-1">Save as <code>index.html</code> and upload to a public GitHub repo. Turn on GitHub Pages in <em>Settings → Pages</em>.</p>
+        </div>
+        <div class="step">
+          <h3>2. Replace images & text</h3>
+          <p class="mt-1">Swap the Unsplash images with your own. Update headings for your brand voice and locations (e.g., Lagos, Abuja, PH).</p>
+        </div>
+        <div class="step">
+          <h3>3. Share & collect interest</h3>
+          <p class="mt-1">Add a contact: <a href="mailto:hello@swap.ng">hello@swap.ng</a> or your WhatsApp link. We’ll add real forms later.</p>
+        </div>
+      </div>
+      <div class="cta mt-3">
+        <a class="btn primary" href="#phones">Browse categories</a>
+        <a class="btn ghost" href="mailto:hello@swap.ng">Contact us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:1rem">
+      <div class="brand"><div class="logo" aria-hidden="true"></div> <span>Swap.ng</span></div>
+      <div>
+        <strong>Company</strong>
+        <ul style="list-style:none; padding:0; margin:.4rem 0; color:#dce7e1">
+          <li><a href="#phones">Phones</a></li>
+          <li><a href="#fashion">Fashion</a></li>
+          <li><a href="#bags">Bags</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <ul style="list-style:none; padding:0; margin:.4rem 0; color:#dce7e1">
+          <li><a href="mailto:hello@swap.ng">hello@swap.ng</a></li>
+          <li><a href="#get-started">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:1rem; color:#cfe5da"><small>© <span id="year"></span> Swap.ng — Built for Nigeria.</small></div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-jQ9l2oJb9f9Q2qVIKqQPV1p9r6YvQK2Y8y4m7k3Gm4kH8g3f1f1lG2rV0wQ4hJcx3iH1F8i3b9v4Oe3T7G5Jxw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-Tu6KpYcB8bV7G3Vh7qk3v2o7bQOQ2mYFQw8Q7YJjM9YI3e3x8lWwJr1r3Q3V9Gm2GxQyQ3B9s1S4V2dXx8gkGg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth reveal for hero on load
+    gsap.from('.hero .badge', {y:20, opacity:0, duration:.6});
+    gsap.from('.hero h1', {y:16, opacity:0, duration:.7, delay:.1});
+    gsap.from('.hero .lead', {y:16, opacity:0, duration:.7, delay:.2});
+    gsap.from('.hero .cta', {y:16, opacity:0, duration:.7, delay:.3});
+    gsap.from('.hero-card', {scale:.92, rotate: -2, opacity:0, duration:1, delay:.2, ease:'power3.out'});
+
+    // Register ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Generic function to animate each category panel
+    document.querySelectorAll('section.panel').forEach((panel)=>{
+      const img = panel.querySelector('.float-img');
+      const textEls = panel.querySelectorAll('h2, p, .tag');
+
+      // Text stagger
+      gsap.from(textEls, {
+        scrollTrigger: { trigger: panel, start: 'top 70%' },
+        opacity: 0,
+        y: 24,
+        duration: .8,
+        stagger: .12,
+        ease: 'power3.out'
+      });
+
+      // Image entrance
+      gsap.fromTo(img,
+        { opacity:0, y:60, rotateY:-10, rotateX:8, scale: .92 },
+        { opacity:1, y:0, rotateY:0, rotateX:0, scale:1, duration:1.1, ease:'power3.out',
+          scrollTrigger: { trigger: panel, start: 'top 70%' } }
+      );
+
+      // Subtle parallax on scroll
+      gsap.to(img, {
+        yPercent: -12,
+        ease: 'none',
+        scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+
+    // Hover tilt interaction (small)
+    document.querySelectorAll('.float-img').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const cx = e.clientX - r.left; const cy = e.clientY - r.top;
+        const rx = ((cy / r.height) - .5) * -6; // tilt X
+        const ry = ((cx / r.width) - .5) * 6;  // tilt Y
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(0) scale(1)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = 'translateY(40px) scale(.96) rotateX(6deg) rotateY(-6deg)';
+      });
+    });
+  </script>
+</body>
+</html>
